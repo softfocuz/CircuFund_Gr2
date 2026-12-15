@@ -10,6 +10,11 @@ export const identityDocumentService = {
   create: (payload) => api.post("/api/identity-documents", payload),
   verify: (id, verification_status, verification_remarks) =>
     api.patch(`/api/identity-documents/${id}/verification`, { verification_status, verification_remarks }),
+  /**
+   * Load a protected ID image for reviewers. Resolves to { mime_type, data } with data as base64.
+   * NOTE: the endpoint below is an assumption; point it at your backend's restricted image route.
+   */
+  preview: (path) => api.get("/api/identity-documents/preview", { query: { path } }),
 };
 
 export const uploadService = {

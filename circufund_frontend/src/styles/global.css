@@ -142,7 +142,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
 .btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #d39749, #d99947); }
 .btn-danger { background: var(--danger-soft); border-color: rgba(248, 113, 113, 0.35); color: #fecaca; }
 .btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, 0.22); }
-.btn-success { background: var(--success-soft); border-color: rgba(52, 211, 153, 0.35); color: #a7f3d0; }
+.btn-success { background: var(--success-soft); border-color: rgba(99, 99, 99, 0.812); color: #a7f3d0; }
 .btn-success:hover:not(:disabled) { background: rgba(52, 211, 153, 0.22); }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--text-2); }
 .btn-ghost:hover:not(:disabled) { background: var(--surface-2); }
@@ -749,3 +749,30 @@ details.faq p { margin-top: 8px; color: var(--text-2); }
 @media (max-width: 640px) {
   .money-card.wallet .wallet-body::after { width: 84px; }
 }
+
+/* ------------------------------------------------ readable status colors (earth palette) */
+/* Keeps the muted olive / clay tokens above, but gives buttons and text enough contrast to read. */
+:root {
+  --ok-solid: #74765b;  --ok-solid-hover: #5f6149;  --ok-ink: #4b4d3a;  --ok-badge: #5b5d44;
+  --bad-ink: #8f4a3b;   --bad-ink-hover: #733a2e;   --bad-text: #6e4a3d; --bad-badge: #7a5546;
+  --warn-ink: #6b5230;  --warn-badge: #7a5f35;
+  --info-badge: #6f6a5f;
+}
+
+/* Approve / Verify: solid olive. Reject: white with a clay-red outline, so the two read as different actions. */
+.btn-success { background: var(--ok-solid); border-color: var(--ok-solid); color: #fff; }
+.btn-success:hover:not(:disabled) { background: var(--ok-solid-hover); border-color: var(--ok-solid-hover); }
+.btn-danger { background: #fff; border-color: var(--bad-ink); color: var(--bad-ink); }
+.btn-danger:hover:not(:disabled) { background: #f6ece8; border-color: var(--bad-ink-hover); color: var(--bad-ink-hover); }
+
+/* Notices and error text (the old pastel text colors were unreadable on these light tints) */
+.notice-success { color: var(--ok-ink); }
+.notice-danger, .form-error { color: var(--bad-text); }
+.notice-warning { color: var(--warn-ink); }
+.field-error { color: var(--bad-ink); }
+
+/* Status badges: same hues, darker text */
+.badge-success { color: var(--ok-badge); }
+.badge-danger { color: var(--bad-badge); }
+.badge-warning { color: var(--warn-badge); }
+.badge-info { color: var(--info-badge); }
