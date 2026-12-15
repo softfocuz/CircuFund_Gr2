@@ -80,3 +80,5 @@ export const api = {
   delete: (path, options) => request("DELETE", path, options),
   raw: request,
 };
+
+// Every call goes to the Express backend at API_BASE_URL (see src/config.js).
