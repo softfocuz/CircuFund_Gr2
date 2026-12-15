@@ -8,25 +8,36 @@ import MoneyCard from "../../components/common/MoneyCard";
 export function AuthHero() {
   return (
     <section className="auth-hero">
+      <Link to="/" className="row" style={{ color: "inherit" }} title="Back to home">
+        <BrandMark size={34} />
+        <span className="brand-name" style={{ fontSize: 20 }}>Circu<span>Fund</span></span>
+      </Link>
       <div>
-          <span className="eyebrow">Digital Paluwagan</span>
-          <h1>
-            <Link to="/" className="lp-brand">
-              <BrandMark size={28} />
-              <span className="brand-name">
-                Circu<span>Fund</span>
-              </span>
-            </Link>
-            <span style={{ color: "#888869" }}>
-              Save together.
-            </span>
-            <br />
-            <span style={{ color: "#cb9a59" }}>
-              Receive in turn.
-            </span>
+        <span className="eyebrow">Digital Paluwagan</span>
+          <h1 style={{ marginTop: 14 }}>
+           <span style={{ color: "rgb(136, 136, 105)" }}>Save together.</span>
+          <br />
+          <span style={{ color: "#cb9a59" }}>Receive</span>
+          <br />
+          <span style={{ color: "#cb9a59" }}>in turn.</span>
           </h1>
+        <p className="lead">
+          CircuFund keeps your paluwagan's members, contributions, savings and payouts in one clear record that
+          organizers and members can both check.
+        </p>
       </div>
           <div className="lp-hero-cards" aria-hidden="true">
+
+            {/* PERSONAL WALLET */}
+            <MoneyCard
+              label="Personal Wallet"
+              amount="₱5,000.00"
+              caption="Keep track of your individual savings, personal contributions, and transaction history."
+              footLeft="My Savings"
+              footRight="Available"
+              image="/images/personal_wallet_image.png"
+              imageAlt="Personal wallet illustration"
+            />
 
             {/* GROUP WALLET */}
             <MoneyCard
