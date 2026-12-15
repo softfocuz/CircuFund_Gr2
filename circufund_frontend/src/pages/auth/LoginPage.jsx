@@ -48,6 +48,16 @@ export function AuthHero() {
               imageAlt="People waiting in a payout queue"
             />
 
+            {/* PERSONAL WALLET */}
+            <MoneyCard
+              label="Personal Wallet"
+              amount="₱5,000.00"
+              caption="Keep track of your individual savings, personal contributions, and transaction history."
+              footLeft="My Savings"
+              footRight="Available"
+              image="/images/personal_wallet_image.png"
+              imageAlt="Personal wallet illustration"
+            />
           </div>
     </section>
   );
