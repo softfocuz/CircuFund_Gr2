@@ -28,8 +28,7 @@ export const tokenStore = {
 };
 
 const http = axios.create({
-  baseURL: API_BASE_URL,
-  headers: { "Content-Type": "application/json" },
+  baseURL: API_BASE_URL
 });
 
 // Attach the saved sign-in token to every request.
