@@ -28,19 +28,14 @@ export const tokenStore = {
 };
 
 const http = axios.create({
-  baseURL: API_BASE_URL
+  baseURL: API_BASE_URL,
+  headers: { "Content-Type": "application/json" },
 });
 
 // Attach the saved sign-in token to every request.
 http.interceptors.request.use((config) => {
   const token = tokenStore.get();
   if (token) config.headers.Authorization = `Bearer ${token}`;
-
-  if (config.data instanceof FormData) {
-    delete config.headers["Content-Type"];
-    config.transformRequest = [(data) => data];
-  }
-
   return config;
 });
 
