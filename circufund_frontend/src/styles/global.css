@@ -512,7 +512,7 @@ details.faq p { margin-top: 8px; color: var(--text-2); }
 .lp main { flex: 1; width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 .lp-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 40px; padding: 88px 0 72px; }
 .lp-hero h1 { font-size: clamp(40px, 5.6vw, 72px); line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; margin-top: 14px; }
-.lp-hero h1 span { color: var(--muted); }
+.lp-hero h1 span { color: rgba(88, 88, 69, 1); }
 .lp-hero .lead { color: var(--text-2); max-width: 480px; font-size: 16px; margin-top: 18px; }
 .lp-cta { gap: 10px; margin-top: 28px; flex-wrap: wrap; }
 .lp-hero-cards { position: relative; height: 270px; }
