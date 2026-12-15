@@ -5,14 +5,14 @@ import { useToast } from "../../context/ToastContext";
 import { TRANSACTION_TYPES } from "../../constants/statuses";
 import { formatPeso } from "../../utils/money";
 import { formatDate, formatDateTime } from "../../utils/dates";
-import MoneyCard from "../common/MoneyCard";
-import StatCard from "../common/StatCard";
-import DataTable from "../common/DataTable";
-import StatusBadge from "../common/StatusBadge";
-import ConfirmDialog from "../common/ConfirmDialog";
-import { AsyncBlock } from "../common/States";
-import { Icon } from "../common/Icons";
-import TransactionReceipt from "../payments/TransactionReceipt";
+import MoneyCard from "../../components/common/MoneyCard";
+import StatCard from "../../components/common/StatCard";
+import DataTable from "../../components/common/DataTable";
+import StatusBadge from "../../components/common/StatusBadge";
+import ConfirmDialog from "../../components/common/ConfirmDialog";
+import { AsyncBlock } from "../../components/common/States";
+import { Icon } from "../../components/common/Icons";
+import TransactionReceipt from "../../components/payments/TransactionReceipt";
 import PayoutQueue from "./PayoutQueue";
 
 /**

@@ -7,9 +7,9 @@ import { useToast } from "../../context/ToastContext";
 import { FREQUENCIES } from "../../constants/statuses";
 import { formatPeso } from "../../utils/money";
 import { formatDate, formatDateTime } from "../../utils/dates";
-import StatCard from "../common/StatCard";
-import ConfirmDialog from "../common/ConfirmDialog";
-import { Icon } from "../common/Icons";
+import StatCard from "../../components/common/StatCard";
+import ConfirmDialog from "../../components/common/ConfirmDialog";
+import { Icon } from "../../components/common/Icons";
 import GroupFormModal from "./GroupFormModal";
 
 function ChecklistItem({ done, children }) {

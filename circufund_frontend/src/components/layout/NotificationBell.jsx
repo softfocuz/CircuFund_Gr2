@@ -13,6 +13,7 @@ export const TYPE_ICONS = {
 
 export const ROLE_BASE = { admin: "/admin", organizer: "/organizer", member: "/member" };
 
+/** Bell button with an unread counter and a dropdown of the latest notifications. */
 export default function NotificationBell() {
   const { user, refreshUser } = useAuth();
   const navigate = useNavigate();

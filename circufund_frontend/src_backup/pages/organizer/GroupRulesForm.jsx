@@ -4,10 +4,10 @@ import { useToast } from "../../context/ToastContext";
 import { PAYOUT_ORDER_METHODS, toOptions } from "../../constants/statuses";
 import { toCentavos, toPesoInput } from "../../utils/money";
 import { formatDateTime } from "../../utils/dates";
-import ConfirmDialog from "../common/ConfirmDialog";
-import { Field, FormError, Input, MoneyInput, Select, Textarea } from "../common/FormFields";
-import { Icon } from "../common/Icons";
-import GroupRulesView from "../member/GroupRulesView";
+import ConfirmDialog from "../../components/common/ConfirmDialog";
+import { Field, FormError, Input, MoneyInput, Select, Textarea } from "../../components/common/FormFields";
+import { Icon } from "../../components/common/Icons";
+import GroupRulesView from "../../components/member/GroupRulesView";
 
 function toForm(r) {
   return {

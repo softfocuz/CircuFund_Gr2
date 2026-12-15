@@ -5,12 +5,12 @@ import { useToast } from "../../context/ToastContext";
 import { PAYMENT_METHODS, toOptions } from "../../constants/statuses";
 import { formatPeso } from "../../utils/money";
 import { formatDate, formatDateTime } from "../../utils/dates";
-import DataTable from "../common/DataTable";
-import StatusBadge from "../common/StatusBadge";
-import Modal from "../common/Modal";
-import ConfirmDialog from "../common/ConfirmDialog";
-import { Field, FormError, Input, Select } from "../common/FormFields";
-import { Icon } from "../common/Icons";
+import DataTable from "../../components/common/DataTable";
+import StatusBadge from "../../components/common/StatusBadge";
+import Modal from "../../components/common/Modal";
+import ConfirmDialog from "../../components/common/ConfirmDialog";
+import { Field, FormError, Input, Select } from "../../components/common/FormFields";
+import { Icon } from "../../components/common/Icons";
 
 function ReleaseModal({ payout, wallet, onClose }) {
   const toast = useToast();
