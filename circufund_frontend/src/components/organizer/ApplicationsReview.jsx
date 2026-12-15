@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import { applicationService, identityDocumentService } from "../../api/services";
 import { useApi } from "../../hooks/useApi";
 import { useToast } from "../../context/ToastContext";
@@ -17,6 +18,44 @@ import { Field, FormError, Textarea } from "../common/FormFields";
 import { Icon } from "../common/Icons";
 import MemberDetails from "../member/MemberDetails";
 import { idTypeLabel } from "../member/IdDocumentFields";
+
+/** Displays the uploaded document image. */
+function DocumentImage({ path, label }) {
+  const [src, setSrc] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    identityDocumentService.preview(path)
+      .then((result) => {
+        if (active) {
+          setSrc(`data:${result.mime_type};base64,${result.data}`);
+        }
+      })
+      .catch((err) => {
+        console.error("Image preview failed:", err);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [path]);
+
+  return src ? (
+    <img
+      src={src}
+      alt={label}
+      style={{
+        width: "100%",
+        height: 160,
+        objectFit: "contain",
+        borderRadius: 8,
+      }}
+    />
+  ) : (
+    <span className="tiny muted">Loading image...</span>
+  );
+}
 
 /** ID document panel with the organizer-only verification controls. */
 export function IdVerificationPanel({ doc, canVerify }) {
@@ -44,6 +83,7 @@ export function IdVerificationPanel({ doc, canVerify }) {
   }
 
   const images = [["Front", doc.front_image_path], ["Back", doc.back_image_path], ["Selfie with ID", doc.selfie_image_path]].filter(([, p]) => p);
+
   return (
     <div className="stack">
       <div className="row between row-wrap">
@@ -60,9 +100,8 @@ export function IdVerificationPanel({ doc, canVerify }) {
       <div className="grid grid-3">
         {images.map(([label, path]) => (
           <div key={label} className="id-preview" title={path}>
-            <Icon name="card" size={22} />
+            <DocumentImage path={path} label={label} />
             <span className="strong">{label}</span>
-            <span className="tiny" style={{ wordBreak: "break-all" }}>{path.split("/").pop()}</span>
           </div>
         ))}
       </div>
