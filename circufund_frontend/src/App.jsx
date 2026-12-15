@@ -3,7 +3,7 @@ import AppShell from "./components/layout/AppShell";
 import RequireRole from "./components/layout/RequireRole";
 
 // Public pages
-import LandingPage from "./pages/public/LandingPage";
+import HomePage from "./pages/public/HomePage";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
 import NotFoundPage from "./pages/shared/NotFoundPage";
@@ -39,7 +39,7 @@ import ActivityLogPage from "./pages/admin/ActivityLogPage";
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<LandingPage />} />
+      <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
