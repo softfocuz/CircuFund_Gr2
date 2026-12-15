@@ -453,7 +453,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
   backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px; overflow-y: auto;
 }
 .modal {
-  width: 100%; max-width: 540px; background: #12131b; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+  width: 100%; max-width: 540px; background: #ffffff; border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
   box-shadow: var(--shadow); display: flex; flex-direction: column; max-height: none;
 }
 .modal-lg { max-width: 760px; }
