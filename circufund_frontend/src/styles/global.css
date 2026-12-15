@@ -364,6 +364,14 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
   position: relative;
 }
+<<<<<<< HEAD
+
+.money-card { color: #ffffff; }
+.money-card .eyebrow { color: rgba(255, 255, 255, 0.7); }
+.money-card .text-2,
+.money-card .mc-foot { color: rgba(255, 255, 255, 0.75); }
+=======
+>>>>>>> c158cae4d52dc033b7cb27fed78e388c054be1ea
 .chip-gold::before, .chip-gold::after { content: ""; position: absolute; background: rgba(0, 0, 0, 0.25); }
 .chip-gold::before { left: 50%; top: 4px; bottom: 4px; width: 1px; }
 .chip-gold::after { top: 50%; left: 4px; right: 4px; height: 1px; }
@@ -378,6 +386,10 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
 .money-card .eyebrow { color: rgba(255, 255, 255, 0.72); }
 .money-card .text-2 { color: rgba(255, 255, 255, 0.85); }
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> c158cae4d52dc033b7cb27fed78e388c054be1ea
 /* Brown cards: login and home heroes only */
 .hero-cards .money-card,
 .lp-hero-cards .money-card {
@@ -388,6 +400,20 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
 }
 .hero-cards .money-card::after,
 .lp-hero-cards .money-card::after { display: none; }
+<<<<<<< HEAD
+.hero-cards .money-card .eyebrow,
+.lp-hero-cards .money-card .eyebrow { color: rgba(59, 47, 38, 0.7); }
+.hero-cards .money-card .text-2,
+.hero-cards .money-card .mc-foot,
+.lp-hero-cards .money-card .text-2,
+.lp-hero-cards .money-card .mc-foot { color: rgba(59, 47, 38, 0.75); }
+.money-card .mc-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; color: var(--text-2); font-size: 12.5px; }
+.money-card { color: #3b2f26; }
+.money-card .eyebrow { color: rgba(59, 47, 38, 0.7); }
+.money-card .text-2,
+.money-card .mc-foot { color: rgba(59, 47, 38, 0.75); }
+=======
+>>>>>>> c158cae4d52dc033b7cb27fed78e388c054be1ea
 .hero-cards .money-card .mc-balance,
 .lp-hero-cards .money-card .mc-balance { color: #3b2f26; }
 .hero-cards .money-card .eyebrow,
