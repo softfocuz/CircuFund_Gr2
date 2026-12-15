@@ -3,8 +3,7 @@ import { CIVIL_STATUS_OPTIONS, SEX_OPTIONS, toOptions } from "../../constants/st
 import { ageFrom } from "../../utils/dates";
 
 export const PROVINCES = [
-  "Metro Manila", "Cebu", "Davao del Sur", "Bulacan", "Cavite", "Laguna", "Rizal", "Pampanga", "Batangas",
-  "Iloilo", "Negros Occidental", "Pangasinan", "Misamis Oriental", "Albay", "Leyte", "Benguet", "Other",
+"Aklan", "Iloilo", "Bacolod", "Guimaras", "Other",
 ];
 
 export const EMPTY_PERSONAL = {
