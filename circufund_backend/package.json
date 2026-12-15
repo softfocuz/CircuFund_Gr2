@@ -1,10 +1,13 @@
 {
   "name": "circufund",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "CircuFund API - Express + SQLite backend for the CircuFund React frontend",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:reset": "node src/database/reset.js",
+    "create-admin": "node src/database/createAdmin.js"
   },
   "keywords": [],
   "author": "",
@@ -19,9 +22,6 @@
     "sqlite3": "^6.0.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
-  },
-  "allowScripts": {
-    "sqlite3@6.0.1": true
+    "nodemon": "^3.1.14"
   }
 }
