@@ -138,24 +138,6 @@ export default function FloatBar({ onMenu }) {
             <Icon name="home" size={16} />
             <span>Home</span>
           </Link>
-
-          <Link
-            to="/#members"
-            className="float-home-link"
-            title="About Us"
-          >
-            <Icon name="users" size={16} />
-            <span>About Us</span>
-          </Link>
-
-          <Link
-            to="/#contact"
-            className="float-home-link"
-            title="Contact Us"
-          >
-            <Icon name="mail" size={16} />
-            <span>Contact</span>
-          </Link>
         </nav>
 
         <div className="grow" />
