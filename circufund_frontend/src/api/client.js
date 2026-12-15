@@ -27,9 +27,11 @@ export const tokenStore = {
   clear: () => localStorage.removeItem(TOKEN_KEY),
 };
 
+// No default Content-Type on purpose: Axios sets application/json for plain object bodies,
+// and for FormData (file uploads) the browser must add "multipart/form-data; boundary=...".
+// Forcing application/json would turn an upload into JSON and the backend would get no file.
 const http = axios.create({
   baseURL: API_BASE_URL,
-  headers: { "Content-Type": "application/json" },
 });
 
 // Attach the saved sign-in token to every request.
