@@ -26,17 +26,6 @@ export function AuthHero() {
       </div>
           <div className="lp-hero-cards" aria-hidden="true">
 
-            {/* PERSONAL WALLET */}
-            <MoneyCard
-              label="Personal Wallet"
-              amount="₱5,000.00"
-              caption="Keep track of your individual savings, personal contributions, and transaction history."
-              footLeft="My Savings"
-              footRight="Available"
-              image="/images/personal_wallet_image.png"
-              imageAlt="Personal wallet illustration"
-            />
-
             {/* GROUP WALLET */}
             <MoneyCard
               label="Group Wallet"
