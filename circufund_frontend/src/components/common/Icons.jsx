@@ -76,15 +76,11 @@ export function Icon({ name, size = 18, className = "", strokeWidth = 1.8, title
 
 export function BrandMark({ size = 30 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <linearGradient id="cf-mark" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fb7185" />
-          <stop offset="1" stopColor="#9f1239" />
-        </linearGradient>
-      </defs>
-      <circle cx="16" cy="16" r="13" fill="none" stroke="url(#cf-mark)" strokeWidth="3" strokeDasharray="62 20" strokeLinecap="round" transform="rotate(-40 16 16)" />
-      <circle cx="16" cy="16" r="4.5" fill="url(#cf-mark)" />
-    </svg>
+    <img
+      src={`${process.env.PUBLIC_URL}/images/CircuFund_Logo.svg`}
+      height={size}
+      alt="CircuFund"
+      style={{ width: "auto", display: "block" }}
+    />
   );
 }

@@ -14,20 +14,53 @@ export function AuthHero() {
       </Link>
       <div>
         <span className="eyebrow">Digital Paluwagan</span>
-        <h1 style={{ marginTop: 14 }}>
-          Save together.<br />
-          <span>Receive</span><br />
-          in turn.
-        </h1>
+          <h1 style={{ marginTop: 14 }}>
+           <span style={{ color: "rgb(136, 136, 105)" }}>Save together.</span>
+          <br />
+          <span style={{ color: "#cb9a59" }}>Receive</span>
+          <br />
+          <span style={{ color: "#cb9a59" }}>in turn.</span>
+          </h1>
         <p className="lead">
           CircuFund keeps your paluwagan's members, contributions, savings and payouts in one clear record that
           organizers and members can both check.
         </p>
       </div>
-      <div className="hero-cards" aria-hidden="true">
-        <MoneyCard label="Group wallet" amount="₱25,000.00" caption="Cebu IT Professionals" footLeft="5 members · monthly" footRight="Cycle 4 of 5" />
-        <MoneyCard label="Personal savings" amount="₱4,500.00" caption="Commonwealth Weekly" footLeft="Juan Reyes" footRight="•••• 4567" />
-      </div>
+          <div className="lp-hero-cards" aria-hidden="true">
+
+            {/* PERSONAL WALLET */}
+            <MoneyCard
+              label="Personal Wallet"
+              amount="₱5,000.00"
+              caption="Keep track of your individual savings, personal contributions, and transaction history."
+              footLeft="My Savings"
+              footRight="Available"
+              image="/images/personal_wallet_image.png"
+              imageAlt="Personal wallet illustration"
+            />
+
+            {/* GROUP WALLET */}
+            <MoneyCard
+              label="Group Wallet"
+              amount="₱10,000.00"
+              caption="Manage shared group funds, track contributions, and monitor upcoming payouts."
+              footLeft="Group Funds"
+              footRight="Active"
+              image="/images/group_wallet_image.png"
+              imageAlt="People waiting in a payout queue"
+            />
+
+            {/* PERSONAL WALLET */}
+            <MoneyCard
+              label="Personal Wallet"
+              amount="₱5,000.00"
+              caption="Keep track of your individual savings, personal contributions, and transaction history."
+              footLeft="My Savings"
+              footRight="Available"
+              image="/images/personal_wallet_image.png"
+              imageAlt="Personal wallet illustration"
+            />
+          </div>
     </section>
   );
 }
