@@ -299,7 +299,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
 .dropdown-item:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
 .dropdown-panel { color: #ffffff; }
 .dropdown-panel .muted,
-.dropdown-panel .tiny { color: rgba(255, 255, 255, 0.65); }
+.dropdown-panel .tiny { color: rgba(255, 255, 255, 0.65); } 
 .dropdown-item { color: rgba(255, 255, 255, 0.85); }
 .dropdown-item:hover { color: #ffffff; }
 .dropdown-foot {
