@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "./Icons";
 
 export default function Modal({ open, title, description, onClose, children, footer, size = "md", busy = false }) {
@@ -17,7 +18,7 @@ export default function Modal({ open, title, description, onClose, children, foo
   }, [open, onClose, busy]);
 
   if (!open) return null;
-  return (
+  return createPortal(
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && !busy && onClose?.()}>
       <div className={`modal ${size === "lg" ? "modal-lg" : size === "xl" ? "modal-xl" : ""}`} role="dialog" aria-modal="true" aria-label={title}>
         <div className="modal-head">
@@ -32,6 +33,7 @@ export default function Modal({ open, title, description, onClose, children, foo
         <div className="modal-body">{children}</div>
         {footer ? <div className="modal-foot">{footer}</div> : null}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
