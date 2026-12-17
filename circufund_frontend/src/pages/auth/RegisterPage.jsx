@@ -7,7 +7,6 @@ import { BrandMark, Icon } from "../../components/common/Icons";
 import PersonalInfoFields, { EMPTY_PERSONAL, PERSONAL_RULES } from "../../components/member/PersonalInfoFields";
 import { isEmail, isPhMobile, isZip, passwordProblems, required, validate } from "../../utils/validators";
 
-/** Member account registration (public page). */
 export default function RegisterPage() {
   const { user, register } = useAuth();
   const toast = useToast();

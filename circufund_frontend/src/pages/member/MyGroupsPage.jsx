@@ -16,7 +16,6 @@ import { Checkbox } from "../../components/common/FormFields";
 import { Icon } from "../../components/common/Icons";
 import GroupRulesView from "../../components/member/GroupRulesView";
 
-/** Review the group's rules and accept (become an official member) or decline (leave the group). */
 export function RulesReviewModal({ membership, onClose }) {
   const toast = useToast();
   const result = useApi(() => groupService.get(membership.group_id), [membership.group_id], { refreshOnChange: false });
@@ -112,7 +111,6 @@ function MembershipCard({ m, onReview }) {
   );
 }
 
-/** Groups the member belongs to, including invitations and approvals waiting for rule acceptance. */
 export default function MyGroupsPage() {
   const result = useApi(() => membershipService.mine(), []);
   const [tab, setTab] = useState("active");

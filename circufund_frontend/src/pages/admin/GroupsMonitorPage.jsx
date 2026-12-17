@@ -13,7 +13,6 @@ import FilterBar from "../../components/common/Filter";
 import StatCard from "../../components/common/StatCard";
 import { Icon } from "../../components/common/Icons";
 
-/** System Administrator: monitor every paluwagan group on the platform. */
 export default function GroupsMonitorPage() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");

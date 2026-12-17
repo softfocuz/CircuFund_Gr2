@@ -161,7 +161,6 @@ function UserDetailModal({ id, onClose }) {
   );
 }
 
-/** System Administrator: manage every account (create, view, edit, change status, delete). */
 export default function UsersPage() {
   const toast = useToast();
   const { user: me } = useAuth();

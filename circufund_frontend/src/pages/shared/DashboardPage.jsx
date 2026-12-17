@@ -15,7 +15,6 @@ function greeting() {
   return "Magandang gabi";
 }
 
-/** Role-aware dashboard used as the home page of every role. */
 export default function DashboardPage() {
   const { user } = useAuth();
   const result = useApi(() => dashboardService.summary(), [user.id, user.role]);

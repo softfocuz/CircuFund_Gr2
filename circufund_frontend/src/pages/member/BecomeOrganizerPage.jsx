@@ -237,7 +237,6 @@ function Form({ profile, previous, onDone }) {
   );
 }
 
-/** CircuFund Organizer Registration and Application Form (Parts I–VI) plus its status. */
 export default function BecomeOrganizerPage() {
   const { refreshUser } = useAuth();
   const result = useApi(() => Promise.all([profileService.get(), organizerApplicationService.mine()]).then(([profile, application]) => ({ profile, application })), []);

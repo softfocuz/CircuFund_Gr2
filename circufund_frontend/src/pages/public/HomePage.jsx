@@ -11,15 +11,10 @@ export default function HomePage() {
     <div className="lp">
 
 
-      {/* MAIN CONTENT */}
       <main>
-        {/* HERO SECTION */}
         <section id="home" className="lp-hero">
-
-          {/* HERO TEXT */}
           <div className="lp-hero-copy">
             <span className="eyebrow">Digital Paluwagan</span>
-
             <h1>
               <Link to="/" className="lp-brand">
                 <BrandMark size={28} />
@@ -42,7 +37,6 @@ export default function HomePage() {
               and members can both check.
             </p>
 
-            {/* HERO BUTTONS */}
             <div className="row lp-cta">
               {dashboard ? (
                 <Link
@@ -70,10 +64,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* HERO WALLET CARDS */}
           <div className="lp-hero-cards" aria-hidden="true">
 
-            {/* PERSONAL WALLET */}
             <MoneyCard
               label="Personal Wallet"
               amount="₱5,000.00"
@@ -84,7 +76,6 @@ export default function HomePage() {
               imageAlt="Personal wallet illustration"
             />
 
-            {/* GROUP WALLET */}
             <MoneyCard
               label="Group Wallet"
               amount="₱10,000.00"
@@ -94,7 +85,6 @@ export default function HomePage() {
               image="/images/group_wallet_image.png"
               imageAlt="People waiting in a payout queue"
             />
-
           </div>
         </section>
       </main>

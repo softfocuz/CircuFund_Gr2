@@ -1,11 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/**
- * Load data from an API service function.
- *   const { data, loading, error, reload } = useApi(() => groupService.list(query), [query]);
- * Screens refresh quietly (no spinner) whenever any change is saved anywhere
- * in the app, so lists, counters and the notification bell stay in sync.
- */
 export function useApi(fetcher, deps = [], { refreshOnChange = true, enabled = true } = {}) {
   const [state, setState] = useState({ data: null, loading: enabled, error: null });
   const fetcherRef = useRef(fetcher);
@@ -42,7 +36,6 @@ export function useApi(fetcher, deps = [], { refreshOnChange = true, enabled = t
   return { ...state, reload: () => load(), setData: (data) => setState((s) => ({ ...s, data })) };
 }
 
-/** Run a saving action with a busy flag and field-level errors from the API. */
 export function useSubmit() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);

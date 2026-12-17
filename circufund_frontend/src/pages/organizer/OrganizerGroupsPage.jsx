@@ -13,7 +13,6 @@ import FilterBar from "../../components/common/Filter";
 import { Icon } from "../../components/common/Icons";
 import GroupFormModal from "../../components/organizer/GroupFormModal";
 
-/** Organizer's list of groups with search, filters and the create-group form. */
 export default function OrganizerGroupsPage() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");

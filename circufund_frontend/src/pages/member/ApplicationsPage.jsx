@@ -19,7 +19,6 @@ import { AsyncBlock } from "../../components/common/States";
 import { Icon } from "../../components/common/Icons";
 import { idTypeLabel, maskId } from "../../components/member/IdDocumentFields";
 
-/** Timeline: submitted → under review → successful / unsuccessful. */
 export function ApplicationTimeline({ app }) {
   return (
     <div className="timeline">
@@ -98,7 +97,6 @@ function ApplicationDetail({ id, onClose }) {
   );
 }
 
-/** Member's applications and their status: Pending, Successful (approved) or Unsuccessful (rejected). */
 export default function ApplicationsPage() {
   const toast = useToast();
   const result = useApi(() => applicationService.mine(), []);

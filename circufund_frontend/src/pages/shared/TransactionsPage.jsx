@@ -23,10 +23,6 @@ function toCsv(rows) {
   return [header, ...lines].map((cols) => cols.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
 }
 
-/**
- * Transaction history. Members see their own records; organizers see records of
- * their groups; the System Administrator sees every record.
- */
 export default function TransactionsPage() {
   const { user } = useAuth();
   const result = useApi(() => transactionService.list(), [user.id]);

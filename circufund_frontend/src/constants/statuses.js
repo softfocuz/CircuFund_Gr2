@@ -1,7 +1,3 @@
-// Every status value used in CircuFund. These match the CHECK constraints in
-// docs/backend/03-database-schema.md and the definitions in 09-status-definitions.md.
-// Each status family is separate: an application status is never a payment status.
-
 export const ROLES = {
   admin: "System Administrator",
   organizer: "Organizer",
@@ -109,7 +105,6 @@ export const PAYMENT_METHODS = {
   gcash: "GCash",
   maya: "Maya",
   bank_transfer: "Bank transfer",
-  cash: "Cash (hand-carried to organizer)",
 };
 
 export const PAYOUT_ORDER_METHODS = {

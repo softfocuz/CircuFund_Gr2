@@ -1,6 +1,3 @@
-// Date helpers. Calendar dates (due dates, schedules) are "YYYY-MM-DD" strings.
-// Timestamps are ISO-8601 strings. Everything is displayed in Philippine time.
-
 export const TIMEZONE = "Asia/Manila";
 
 function toDate(value) {
@@ -42,7 +39,6 @@ export function timeAgo(value) {
   return formatDate(value);
 }
 
-/** Today's date in the Philippines as "YYYY-MM-DD". */
 export function todayISO() {
   return new Date().toLocaleDateString("en-CA", { timeZone: TIMEZONE });
 }
@@ -55,7 +51,6 @@ function pad(n) {
   return String(n).padStart(2, "0");
 }
 
-/** Add `n` contribution intervals to a "YYYY-MM-DD" date. */
 export function addInterval(dateStr, frequency, n) {
   const [y, m, d] = dateStr.split("-").map(Number);
   if (frequency === "monthly") {
@@ -69,7 +64,6 @@ export function addInterval(dateStr, frequency, n) {
   return new Date(Date.UTC(y, m - 1, d + days * n)).toISOString().slice(0, 10);
 }
 
-/** Due date of a 1-based contribution cycle. */
 export function cycleDueDate(startDate, frequency, cycleNumber) {
   return addInterval(startDate, frequency, cycleNumber - 1);
 }

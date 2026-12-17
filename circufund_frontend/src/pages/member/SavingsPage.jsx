@@ -148,7 +148,6 @@ function WithdrawalModal({ account, onClose }) {
   );
 }
 
-/** Personal savings: balances, deposits and withdrawal requests. Separate from group wallets. */
 export default function SavingsPage() {
   const accounts = useApi(() => savingsService.mine(), []);
   const withdrawals = useApi(() => withdrawalService.mine(), []);

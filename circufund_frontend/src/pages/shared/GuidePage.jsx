@@ -84,7 +84,6 @@ function Glossary({ title, family, map }) {
   );
 }
 
-/** Usage guides for Members and Organizers. */
 export default function GuidePage() {
   const { user } = useAuth();
   const [tab, setTab] = useState(user && user.role === "organizer" ? "organizer" : "member");

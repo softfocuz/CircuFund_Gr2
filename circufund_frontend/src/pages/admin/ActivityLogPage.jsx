@@ -16,7 +16,6 @@ const MODULES = [
   ["savings", "Personal savings"], ["withdrawal", "Withdrawals"], ["payout", "Payouts"],
 ];
 
-/** System Administrator: audit trail of actions taken on CircuFund. */
 export default function ActivityLogPage() {
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState({ actor_role: "", module: "" });

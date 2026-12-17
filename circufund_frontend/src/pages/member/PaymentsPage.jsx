@@ -17,11 +17,6 @@ import PayContributionModal from "../../components/payments/PayContributionModal
 
 const TAB_TYPES = { contributions: "contribution", payouts: "payout", withdrawals: "withdrawal", deposits: "savings_deposit" };
 
-/**
- * Member payments page: contributions to group wallets, payouts received,
- * withdrawals from personal savings and savings deposits — each with its
- * payment status (Successful, Pending or Failed).
- */
 export default function PaymentsPage() {
   const result = useApi(() => transactionService.list(), []);
   const [tab, setTab] = useState("contributions");

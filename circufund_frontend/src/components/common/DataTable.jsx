@@ -2,10 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Icon } from "./Icons";
 import { EmptyState, ErrorState } from "./States";
 
-/**
- * Sortable, paginated table.
- * columns: [{ key, header, render?(row), sortable?, sortValue?(row), align?, className? }]
- */
+
 export default function DataTable({
   columns, rows, loading = false, error = null, onRetry, rowKey = "id", onRowClick,
   pageSize: initialPageSize = 10, initialSort, emptyTitle = "No records found", emptyMessage, emptyIcon = "inbox",

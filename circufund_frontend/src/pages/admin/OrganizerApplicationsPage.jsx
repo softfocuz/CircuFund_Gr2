@@ -132,7 +132,6 @@ function ReviewModal({ id, onClose }) {
   );
 }
 
-/** System Administrator review of Organizer Registration and Application Forms. */
 export default function OrganizerApplicationsPage() {
   const [tab, setTab] = useState("pending");
   const [search, setSearch] = useState("");

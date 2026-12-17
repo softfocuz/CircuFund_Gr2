@@ -12,10 +12,6 @@ import GroupRulesForm from "../../components/organizer/GroupRulesForm";
 import GroupWallet from "../../components/organizer/GroupWallet";
 import PaymentsReview from "../../components/organizer/PaymentsReview";
 
-/**
- * One group's workspace. Organizers manage it; the System Administrator opens the
- * same screens read-only (readOnly) to monitor the group.
- */
 export default function GroupWorkspacePage({ readOnly = false }) {
   const { groupId, tab = "overview" } = useParams();
   const navigate = useNavigate();

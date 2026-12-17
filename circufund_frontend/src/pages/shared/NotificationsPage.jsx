@@ -11,7 +11,6 @@ import { EmptyState, ErrorState, LoadingState } from "../../components/common/St
 
 import { TYPE_ICONS } from "../../components/layout/NotificationBell";
 
-/** Full notifications page with read/unread tabs. */
 export default function NotificationsPage() {
   const navigate = useNavigate();
   const toast = useToast();

@@ -50,7 +50,6 @@ function GroupDetailModal({ groupId, onClose }) {
   );
 }
 
-/** Browse paluwagan groups that are accepting members. */
 export default function BrowseGroupsPage() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");

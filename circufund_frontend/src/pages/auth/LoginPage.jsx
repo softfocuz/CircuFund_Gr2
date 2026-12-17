@@ -17,9 +17,7 @@ export function AuthHero() {
           <h1 style={{ marginTop: 14 }}>
            <span style={{ color: "rgb(136, 136, 105)" }}>Save together.</span>
           <br />
-          <span style={{ color: "#cb9a59" }}>Receive</span>
-          <br />
-          <span style={{ color: "#cb9a59" }}>in turn.</span>
+          <span style={{ color: "#cb9a59" }}>Receive in turn.</span>
           </h1>
         <p className="lead">
           CircuFund keeps your paluwagan's members, contributions, savings and payouts in one clear record that
@@ -27,17 +25,6 @@ export function AuthHero() {
         </p>
       </div>
           <div className="lp-hero-cards" aria-hidden="true">
-
-            {/* PERSONAL WALLET */}
-            <MoneyCard
-              label="Personal Wallet"
-              amount="₱5,000.00"
-              caption="Keep track of your individual savings, personal contributions, and transaction history."
-              footLeft="My Savings"
-              footRight="Available"
-              image="/images/personal_wallet_image.png"
-              imageAlt="Personal wallet illustration"
-            />
 
             {/* GROUP WALLET */}
             <MoneyCard

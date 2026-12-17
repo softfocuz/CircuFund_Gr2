@@ -130,7 +130,6 @@ function Content({ group }) {
   );
 }
 
-/** A joined group from the member's side: schedule, payments, payout queue, rules and members. */
 export default function GroupDetailPage() {
   const { groupId } = useParams();
   const result = useApi(() => groupService.get(groupId), [groupId]);

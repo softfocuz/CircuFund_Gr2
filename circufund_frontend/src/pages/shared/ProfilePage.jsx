@@ -163,7 +163,6 @@ function IdDocuments() {
   );
 }
 
-/** Profile page for every role: overview, personal info, account settings and valid IDs. */
 export default function ProfilePage() {
   const { user } = useAuth();
   const [tab, setTab] = useState("overview");
