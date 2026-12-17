@@ -1,5 +1,5 @@
 // Group wallets, contributions, personal savings, withdrawals, payouts and the
-// payment-transaction ledger. Each entity keeps its own status family.
+// Each entity keeps its own status family.
 // Amounts are always computed on the server, in integer centavos.
 
 const db = require("../../config/database");
@@ -12,7 +12,7 @@ const {
 const { cycleDueDate, daysBetween, todayISO } = require("../../utils/dates");
 const { formatPeso } = require("../../utils/money");
 
-const METHODS = ["gcash", "maya", "bank_transfer", "cash"];
+const METHODS = ["gcash", "maya", "bank_transfer"];
 
 function validateMethod(body) {
   if (!METHODS.includes(body.payment_method)) throw badRequest("Choose a payment method.", { payment_method: "Required." });
@@ -30,7 +30,7 @@ async function changeBalance(tableName, column, id, delta) {
   if (result.changes !== 1) throw unprocessable("The balance is not enough for this transaction.");
 }
 
-// ------------------------------------------------------------------- views
+// views
 async function walletView(w) {
   const txs = await db.many("payment_transactions", { group_id: w.group_id });
   const total = (type, status) => txs.filter((tx) => tx.transaction_type === type && tx.status === status).reduce((s, tx) => s + tx.amount, 0);
@@ -115,7 +115,7 @@ async function groupPayouts(groupId) {
   return mapAsync(await db.many("payouts", { group_id: groupId }), payoutView);
 }
 
-// ------------------------------------------------------------ group wallets
+// group wallets
 async function getWallet({ params, user }) {
   const g = await db.findById("groups", params.groupId, "Group");
   if (!(await canViewGroupFinances(user, g))) throw forbidden("Only the organizer and active members can view this wallet.");
@@ -160,7 +160,7 @@ async function walletTransactions({ params, user, query }) {
   return (await mapAsync(rows, transactionView)).sort(byNewest("created_at"));
 }
 
-// ------------------------------------------------------------ contributions
+// contributions
 async function recordContribution({ body, user }) {
   requireFields(body, ["group_id", "cycle_number", "payment_method"]);
   validateMethod(body);
@@ -217,7 +217,7 @@ async function listContributions({ query, user }) {
   return views.sort(byNewest("created_at"));
 }
 
-// ----------------------------------------------------- payment verification
+//  payment verification
 async function verifyTransaction({ params, body, user }) {
   const tx = await db.findById("payment_transactions", params.id, "Transaction");
   const g = await ownGroupGuard(user, tx.group_id);
@@ -255,7 +255,7 @@ async function verifyTransaction({ params, body, user }) {
   return transactionView(updated);
 }
 
-// --------------------------------------------------------- personal savings
+// personal savings
 async function mySavings({ user }) {
   return mapAsync(await db.many("savings_accounts", { member_id: user.id }), savingsView);
 }
@@ -288,7 +288,7 @@ async function deposit({ body, user }) {
   return transactionView(tx);
 }
 
-// -------------------------------------------------------------- withdrawals
+// withdrawals
 async function requestWithdrawal({ body, user }) {
   requireFields(body, ["savings_account_id", "amount", "reason", "receive_method"]);
   requirePositiveInt(body.amount, "amount");
@@ -376,7 +376,7 @@ async function setWithdrawalStatus({ params, body, user }) {
   return withdrawalView(updated);
 }
 
-// ------------------------------------------------------------------ payouts
+// payouts
 async function listGroupPayouts({ params, user }) {
   const g = await db.findById("groups", params.id, "Group");
   if (!(await canViewGroupFinances(user, g))) throw forbidden();
@@ -508,7 +508,7 @@ async function setPayoutStatus({ params, body, user }) {
   return payoutView(updated);
 }
 
-// ------------------------------------------------------------- transactions
+// transactions
 async function listTransactions({ query, user }) {
   let rows = await scopedTransactions(user);
   if (query.type) rows = rows.filter((tx) => tx.transaction_type === query.type);

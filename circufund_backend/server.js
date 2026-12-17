@@ -1,5 +1,3 @@
-// CircuFund API entry point: load .env, prepare the SQLite database, start Express.
-
 require("dotenv").config({ quiet: true });
 
 const { createApp } = require("./src/app");

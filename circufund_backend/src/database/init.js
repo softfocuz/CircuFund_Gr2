@@ -1,7 +1,3 @@
-// Creates the tables (idempotent). The database starts EMPTY: there is no demo data.
-// The first System Administrator is created with `npm run create-admin`, or
-// automatically on start when ADMIN_EMAIL and ADMIN_PASSWORD are set in .env.
-
 const fs = require("fs");
 const path = require("path");
 const db = require("../config/database");
@@ -9,6 +5,23 @@ const { createAdmin } = require("./adminAccount");
 
 async function createSchema() {
   await db.exec(fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8"));
+  await addMissingColumns();
+}
+
+/** CREATE TABLE IF NOT EXISTS never changes a table that already exists, so newer columns are added here. */
+async function addMissingColumns() {
+  const columns = (await db.all("PRAGMA table_info(users)")).map((c) => c.name);
+  if (!columns.includes("profile_picture_path")) {
+    await db.exec("ALTER TABLE users ADD COLUMN profile_picture_path TEXT");
+  }
+}
+
+async function keepDatabaseFileUpToDate() {
+  await db.exec("PRAGMA journal_mode = DELETE").catch(() => {});
+  const row = await db.get("PRAGMA journal_mode").catch(() => null);
+  if (row && String(row.journal_mode).toLowerCase() === "wal") {
+    await db.exec("PRAGMA wal_checkpoint(TRUNCATE)").catch(() => {});
+  }
 }
 
 /** Create the first admin from .env when the database has none yet. */
@@ -30,6 +43,7 @@ async function bootstrapAdminFromEnv({ log = true } = {}) {
 /** Open the database and create any missing tables. */
 async function initDatabase({ log = true } = {}) {
   await db.connect();
+  await keepDatabaseFileUpToDate();
   await createSchema();
   await bootstrapAdminFromEnv({ log });
   if (log) {

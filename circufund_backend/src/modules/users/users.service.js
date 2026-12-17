@@ -63,7 +63,7 @@ async function adminUserRow(u) {
   return { ...publicUser(u), groups_organized: organized.n, memberships: memberships.n };
 }
 
-// ------------------------------------------------------------- own profile
+// own profile
 function getMe({ user }) {
   return fullProfile(user);
 }
@@ -87,7 +87,7 @@ async function updateMe({ body, user }) {
   return fullProfile(updated);
 }
 
-// ------------------------------------------------------ identity documents
+// identity documents
 async function myIdentityDocuments({ user }) {
   const docs = (await db.many("identity_documents", { user_id: user.id })).sort(byNewest("created_at"));
   return mapAsync(docs, identityDocumentView);
@@ -127,7 +127,7 @@ async function verifyIdentityDocument({ params, body, user }) {
   return identityDocumentView(updated);
 }
 
-// ------------------------------------------------------------------ uploads
+// uploads
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/heic", "image/heif", "application/pdf"];
 
 function upload({ req, user }) {
@@ -145,7 +145,7 @@ function upload({ req, user }) {
   return { file_path: `/uploads/${user.id}/${name}`, original_name: file.filename, size: file.data.length, mime_type: file.mimeType };
 }
 
-// ------------------------------------------------------------- admin: users
+// admin: users
 async function listUsers({ query }) {
   let rows = await db.table("users");
   if (query.role) rows = rows.filter((u) => u.role === query.role);

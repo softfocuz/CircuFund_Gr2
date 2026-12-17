@@ -74,7 +74,7 @@ function exec(sql) {
   return new Promise((resolve, reject) => db.exec(sql, (err) => (err ? reject(err) : resolve())));
 }
 
-// ------------------------------------------------------------ table helpers
+// table helpers
 function whereClause(where = {}) {
   const keys = Object.keys(where);
   if (!keys.length) return { sql: "", params: [] };

@@ -1,6 +1,3 @@
-// Creates a System Administrator account (users row + admin_profiles row).
-// Used by `npm run create-admin` and by the optional ADMIN_* bootstrap in .env.
-
 const bcrypt = require("bcryptjs");
 const db = require("../config/database");
 const { isEmail, isPhMobile, isZip, passwordProblems } = require("../utils/validators");

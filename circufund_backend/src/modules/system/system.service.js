@@ -156,7 +156,7 @@ async function deleteNotification({ params, user }) {
   return { id: n.id, deleted: true };
 }
 
-// ------------------------------------------------------------ activity log
+// activity log
 async function activityLogs({ query }) {
   let rows = await mapAsync(await db.table("activity_logs"), withActorName);
   if (query.actor_role) rows = rows.filter((a) => a.actor_role === query.actor_role);

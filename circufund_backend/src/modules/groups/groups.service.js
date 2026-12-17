@@ -221,7 +221,7 @@ async function remove({ params, user }) {
   return { id: g.id, deleted: true };
 }
 
-// ------------------------------------------------------------------- rules
+// rules
 async function getRules({ params }) {
   await db.findById("groups", params.id, "Group");
   return (await rulesOf(params.id)) || null;
@@ -275,7 +275,7 @@ async function saveRules({ params, body, user }) {
   return updated;
 }
 
-// ---------------------------------------------------------------- schedule
+// schedule
 async function schedule({ params, user }) {
   const g = await db.findById("groups", params.id, "Group");
   const payouts = await db.all("SELECT * FROM payouts WHERE group_id = ? AND status <> 'cancelled' ORDER BY id", [g.id]);
@@ -306,7 +306,7 @@ async function schedule({ params, user }) {
   return { group_id: g.id, today: todayISO(), grace_period_days: rules.grace_period_days, late_penalty_amount: rules.late_penalty_amount, cycles };
 }
 
-// ----------------------------------------------------------------- members
+// members
 async function members({ params, user, query }) {
   const g = await db.findById("groups", params.id, "Group");
   if (user.role === "member") {

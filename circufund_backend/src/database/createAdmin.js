@@ -1,8 +1,3 @@
-// npm run create-admin — create a System Administrator account.
-//
-// Interactive:      npm run create-admin
-// Non-interactive:  npm run create-admin -- --email you@example.com --password "Secret123" --first Juan --last "Dela Cruz"
-
 require("dotenv").config({ quiet: true });
 const readline = require("readline");
 const db = require("../config/database");
