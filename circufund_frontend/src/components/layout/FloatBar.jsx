@@ -1,13 +1,10 @@
-
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { ROLES } from "../../constants/statuses";
 import { Icon } from "../common/Icons";
 import DateTime from "../common/DateTime";
 import NotificationBell from "./NotificationBell";
-import SearchEngine from "../common/SearchEngine";
-import { flatNavigation } from "./navigation";
 import { initials } from "./Sidebar";
 
 const BASE = {
@@ -18,9 +15,7 @@ const BASE = {
 
 export default function FloatBar({ onMenu }) {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
 
-  const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
   const menuRef = useRef(null);
@@ -37,20 +32,6 @@ export default function FloatBar({ onMenu }) {
       document.removeEventListener("mousedown", close);
     };
   }, []);
-
-  const pages = flatNavigation(user.role);
-
-  const suggestions = pages
-    .filter((p) =>
-      p.label.toLowerCase().includes(query.toLowerCase())
-    )
-    .map((p) => ({
-      key: p.to,
-      label: p.label,
-      hint: "Go to page",
-      icon: p.icon,
-      to: p.to
-    }));
 
   return (
     <>
