@@ -15,10 +15,6 @@ import { Icon } from "../common/Icons";
 import TransactionReceipt from "../payments/TransactionReceipt";
 import PayoutQueue from "./PayoutQueue";
 
-/**
- * Group wallet: holds paluwagan contributions only (never personal savings).
- * Shows available funds, lock/unlock controls, the payout queue and wallet transactions.
- */
 export default function GroupWallet({ group, readOnly = false }) {
   const toast = useToast();
   const wallet = useApi(() => walletService.get(group.id), [group.id]);

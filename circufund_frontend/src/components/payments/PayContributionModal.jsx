@@ -11,7 +11,6 @@ import { EmptyState, LoadingState } from "../common/States";
 import { Field, FormError, Input, Select, Textarea } from "../common/FormFields";
 import { Icon } from "../common/Icons";
 
-/** Record a contribution to a group wallet (sent for the organizer's verification). */
 export default function PayContributionModal({ open, onClose, presetGroupId, presetCycle }) {
   const toast = useToast();
   const memberships = useApi(() => membershipService.mine(), [open], { enabled: open, refreshOnChange: false });

@@ -3,7 +3,6 @@ import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import FloatBar from "./FloatBar";
 
-/** Signed-in layout: sidebar + floating top bar + routed page. */
 export default function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();

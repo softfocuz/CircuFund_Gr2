@@ -3,11 +3,6 @@ import Modal from "./Modal";
 import { Field, Textarea } from "./FormFields";
 import { Icon } from "./Icons";
 
-/**
- * Confirmation dialog for important actions.
- * If `reasonLabel` is set, the user must type a reason, which is passed to onConfirm(reason).
- * onConfirm may return a promise; errors are shown inside the dialog.
- */
 export default function ConfirmDialog({
   open, title, message, confirmLabel = "Confirm", tone = "primary", onConfirm, onCancel,
   reasonLabel, reasonRequired = true, reasonPlaceholder, children,

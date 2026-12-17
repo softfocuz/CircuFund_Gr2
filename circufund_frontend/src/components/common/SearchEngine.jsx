@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icons";
 
-/** True when any of `keys` on `row` contains the query (case-insensitive). Keys may be functions. */
 export function matchesSearch(row, query, keys) {
   if (!query) return true;
   const needle = query.trim().toLowerCase();
@@ -11,10 +10,6 @@ export function matchesSearch(row, query, keys) {
   });
 }
 
-/**
- * Debounced search input. Optional `suggestions` (array of { key, label, hint, icon })
- * show as a dropdown; picking one calls onSelect(suggestion).
- */
 export default function SearchEngine({ value, onChange, placeholder = "Search…", delay = 200, suggestions, onSelect, className = "" }) {
   const [text, setText] = useState(value || "");
   const [open, setOpen] = useState(false);

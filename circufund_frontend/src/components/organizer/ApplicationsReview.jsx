@@ -19,7 +19,6 @@ import { Icon } from "../common/Icons";
 import MemberDetails from "../member/MemberDetails";
 import { idTypeLabel } from "../member/IdDocumentFields";
 
-/** Displays the uploaded document image. */
 function DocumentImage({ path, label }) {
   const [src, setSrc] = useState("");
 
@@ -57,7 +56,6 @@ function DocumentImage({ path, label }) {
   );
 }
 
-/** ID document panel with the organizer-only verification controls. */
 export function IdVerificationPanel({ doc, canVerify }) {
   const toast = useToast();
   const [remarks, setRemarks] = useState(doc?.verification_remarks || "");
@@ -210,7 +208,6 @@ function ReviewModal({ id, group, readOnly, onClose }) {
   );
 }
 
-/** Organizer review of membership and savings applications for one group. */
 export default function ApplicationsReview({ group, readOnly = false }) {
   const result = useApi(() => applicationService.list({ group_id: group.id }), [group.id]);
   const [tab, setTab] = useState("pending");

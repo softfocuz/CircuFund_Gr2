@@ -9,7 +9,6 @@ import { passwordProblems } from "../../utils/validators";
 import { Field, FormError, Input } from "../common/FormFields";
 import StatusBadge from "../common/StatusBadge";
 
-/** Sign-in details, account status and password change. */
 export default function AccountDetails() {
   const { user } = useAuth();
   const toast = useToast();

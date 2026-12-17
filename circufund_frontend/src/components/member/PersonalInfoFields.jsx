@@ -19,7 +19,6 @@ export function pickPersonal(user) {
   return out;
 }
 
-/** Personal information + complete residential address (used by registration, profile and organizer form). */
 export default function PersonalInfoFields({ values, onChange, errors = {}, showAge = false, disabled = false }) {
   const set = (field) => (e) => onChange({ ...values, [field]: e.target.value });
   const err = (f) => errors[f];

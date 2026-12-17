@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { TIMEZONE } from "../../utils/dates";
 
-/** Live Philippine date and time (Asia/Manila). */
 export default function DateTime() {
   const [now, setNow] = useState(() => new Date());
 

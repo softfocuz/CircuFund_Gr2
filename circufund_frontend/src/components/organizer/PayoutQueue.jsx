@@ -148,7 +148,6 @@ function AddEntryModal({ group, queued, onClose }) {
   );
 }
 
-/** Payout queue: generate, reorder, process, release and cancel payouts. */
 export default function PayoutQueue({ group, wallet, readOnly = false }) {
   const toast = useToast();
   const result = useApi(() => payoutService.forGroup(group.id), [group.id]);

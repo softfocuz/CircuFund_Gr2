@@ -35,7 +35,6 @@ export function ErrorState({ error, onRetry, title = "Couldn't load this" }) {
   );
 }
 
-/** Render loading / error / content for a useApi() result. */
 export function AsyncBlock({ result, children, loadingLabel, compact }) {
   if (result.loading && !result.data) return <LoadingState label={loadingLabel} compact={compact} />;
   if (result.error && !result.data) return <ErrorState error={result.error} onRetry={result.reload} />;

@@ -59,7 +59,6 @@ function ReleaseWithdrawalModal({ w, onClose }) {
   );
 }
 
-/** Organizer review queue: verify contributions and savings deposits; approve, reject and release withdrawals. */
 export default function PaymentsReview({ groupId, embedded = false }) {
   const toast = useToast();
   const [tab, setTab] = useState("contributions");

@@ -7,11 +7,10 @@ export default function MoneyCard({
   image,
   imageAlt,
   locked = false,
-  wallet = true, // pass wallet={false} for the original flat card look
+  wallet = true,
 }) {
   return (
     <div className={`money-card ${wallet ? "wallet" : ""} ${locked ? "locked" : ""}`}>
-      {/* Wallet flap with snap button */}
       <div className="wallet-flap">
         <div className="wallet-flap-face">
           <div className="mc-top">
@@ -24,7 +23,6 @@ export default function MoneyCard({
         {wallet && <span className="wallet-snap" aria-hidden="true" />}
       </div>
 
-      {/* Inside of the wallet */}
       <div className="wallet-body">
         {image && (
           <div className="mc-image-container">
@@ -34,7 +32,6 @@ export default function MoneyCard({
         <div className="mc-balance">{amount}</div>
       </div>
 
-      {/* Card pocket */}
       <div className="mc-foot">
         <span>{footLeft}</span>
         <span className="right">{footRight}</span>

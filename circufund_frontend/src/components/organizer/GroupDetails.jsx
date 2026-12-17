@@ -21,7 +21,6 @@ function ChecklistItem({ done, children }) {
   );
 }
 
-/** Group overview: details, readiness checklist and lifecycle actions (start, complete, cancel, delete). */
 export default function GroupDetails({ group, readOnly = false }) {
   const { user } = useAuth();
   const toast = useToast();

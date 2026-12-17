@@ -22,7 +22,6 @@ export function validateIdDocument(values, { requireSelfie = false } = {}) {
   return errors;
 }
 
-/** "F. Valid Identification and Verification" section. */
 export default function IdDocumentFields({ values, onChange, errors = {}, idTypes = MEMBER_ID_TYPES, showSelfie = true, requireSelfie = false }) {
   const set = (field) => (e) => onChange({ ...values, [field]: e.target.value });
   return (
@@ -72,7 +71,6 @@ export default function IdDocumentFields({ values, onChange, errors = {}, idType
   );
 }
 
-/** Mask an ID number for display: only the last 4 characters stay visible. */
 export function maskId(number = "") {
   const clean = String(number);
   return clean.length <= 4 ? clean : `${"•".repeat(Math.min(clean.length - 4, 8))}${clean.slice(-4)}`;

@@ -8,10 +8,6 @@ export function addressOf(u) {
   return [u.house_no, u.street, u.barangay && `Brgy. ${u.barangay}`, u.city, u.province, u.zip_code].filter(Boolean).join(", ");
 }
 
-/**
- * A person's details card. Used on the profile page and by organizers/admins
- * when they open a member's record.
- */
 export default function MemberDetails({ user, memberProfile, membership, children }) {
   if (!user) return null;
   return (

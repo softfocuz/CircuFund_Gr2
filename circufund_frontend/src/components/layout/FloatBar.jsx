@@ -54,7 +54,6 @@ export default function FloatBar({ onMenu }) {
 
   return (
     <>
-      {/* FLOAT BAR CUSTOM STYLES */}
       <style>
         {`
           .float-home-links {
@@ -112,10 +111,7 @@ export default function FloatBar({ onMenu }) {
           }
         `}
       </style>
-
       <header className="float-bar">
-
-        {/* MENU BUTTON */}
         <button
           type="button"
           className="icon-btn menu-btn"
@@ -125,7 +121,6 @@ export default function FloatBar({ onMenu }) {
           <Icon name="menu" />
         </button>
 
-        {/* HOME, ABOUT US AND CONTACT */}
         <nav
           className="float-home-links"
           aria-label="Main navigation"
@@ -139,16 +134,9 @@ export default function FloatBar({ onMenu }) {
             <span>Home</span>
           </Link>
         </nav>
-
         <div className="grow" />
-
-        {/* DATE AND TIME */}
         <DateTime />
-
-        {/* NOTIFICATIONS */}
         <NotificationBell />
-
-        {/* ACCOUNT MENU */}
         <div className="dropdown" ref={menuRef}>
           <button
             type="button"
@@ -192,7 +180,6 @@ export default function FloatBar({ onMenu }) {
                 </span>
               </div>
 
-              {/* MY PROFILE */}
               <Link
                 className="dropdown-item"
                 to={`${BASE[user.role]}/profile`}
@@ -202,7 +189,6 @@ export default function FloatBar({ onMenu }) {
                 My profile
               </Link>
 
-              {/* USER GUIDE */}
               {user.role !== "admin" ? (
                 <Link
                   className="dropdown-item"
@@ -214,7 +200,6 @@ export default function FloatBar({ onMenu }) {
                 </Link>
               ) : null}
 
-              {/* SIGN OUT */}
               <button
                 type="button"
                 className="dropdown-item"

@@ -13,7 +13,6 @@ const EMPTY = {
   contribution_amount: "", contribution_frequency: "monthly", start_date: "", allows_savings: false,
 };
 
-/** Create or edit a paluwagan group (group name, description, size, contribution, frequency, duration). */
 export default function GroupFormModal({ open, group, onClose, onSaved }) {
   const toast = useToast();
   const editing = Boolean(group);

@@ -2,7 +2,6 @@ import { formatPeso } from "../../utils/money";
 import { formatDate } from "../../utils/dates";
 import { FREQUENCIES, PAYOUT_ORDER_METHODS } from "../../constants/statuses";
 
-/** Read-only view of a group's details and rules (for members). */
 export default function GroupRulesView({ group, rules }) {
   return (
     <div className="stack">

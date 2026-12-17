@@ -10,12 +10,10 @@ import { Icon } from "../common/Icons";
 
 const OUT_TYPES = ["contribution", "savings_deposit"];
 
-/** Sign from the member's point of view: money leaving the member is negative. */
 export function memberSign(tx) {
   return OUT_TYPES.includes(tx.transaction_type) ? -1 : 1;
 }
 
-/** Receipt-style view of one payment transaction. Accepts a transaction object or an id. */
 export default function TransactionReceipt({ transaction, id, onClose }) {
   const result = useApi(() => (transaction ? Promise.resolve(transaction) : transactionService.get(id)), [id, transaction && transaction.id], { refreshOnChange: false });
   return (

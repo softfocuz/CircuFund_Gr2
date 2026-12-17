@@ -16,7 +16,6 @@ import { Icon } from "../common/Icons";
 import MemberDetails from "../member/MemberDetails";
 
 function MemberModal({ group, membership, onClose }) {
-  // The member's full profile comes from their most recent application to this group.
   const result = useApi(async () => {
     const apps = await applicationService.list({ group_id: group.id });
     const latest = apps.filter((a) => a.applicant_id === membership.member_id).sort((a, b) => b.id - a.id)[0];

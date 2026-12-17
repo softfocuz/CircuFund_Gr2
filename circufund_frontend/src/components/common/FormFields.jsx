@@ -43,7 +43,6 @@ export function Checkbox({ label, checked, onChange, ...props }) {
   );
 }
 
-/** Peso amount input. Value is a peso string ("1500.00"); convert with toCentavos() before sending. */
 export function MoneyInput({ invalid, ...props }) {
   return (
     <div className="input-prefix">

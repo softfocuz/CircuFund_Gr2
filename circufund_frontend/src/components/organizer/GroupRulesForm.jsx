@@ -25,7 +25,6 @@ function toForm(r) {
   };
 }
 
-/** Organizer form for the group rules: save a draft, finalize, or reopen while the group is forming. */
 export default function GroupRulesForm({ group, readOnly = false }) {
   const toast = useToast();
   const rules = group.rules;
